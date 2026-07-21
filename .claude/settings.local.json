@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($url = \"https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.2/Git-2.47.1.2-64-bit.exe\"; $output = \"$env:TEMP\\\\Git-Installer.exe\"; Write-Output \"Downloading from: $url\"; Write-Output \"Saving to: $output\"; Invoke-WebRequest -Uri $url -OutFile $output -UseBasicParsing; Write-Output \"Download complete. File size: $\\(\\(Get-Item $output\\).Length\\) bytes\")",
+      "PowerShell($installer = \"$env:TEMP\\\\Git-Installer.exe\"; Write-Output \"Installing Git...\"; Start-Process -FilePath $installer -ArgumentList '/VERYSILENT /NORESTART /NOCANCEL /SP- /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS' -Wait -NoNewWindow; Write-Output \"Installation completed with exit code: $LASTEXITCODE\")",
+      "PowerShell(git *)",
+      "PowerShell(git config *)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); $sshDir = \"$env:USERPROFILE\\\\.ssh\"; if \\(-not \\(Test-Path $sshDir\\)\\) { New-Item -ItemType Directory -Path $sshDir -Force }; $keyPath = \"$sshDir\\\\id_ed25519\"; if \\(Test-Path $keyPath\\) { Write-Output \"SSH key already exists at $keyPath\"; Get-Content \"$keyPath.pub\" } else { ssh-keygen -t ed25519 -C \"yichi66@users.noreply.github.com\" -f $keyPath -N '\"\"'; Write-Output \"SSH key generated successfully!\"; Write-Output \"\"; Write-Output \"==================== 你的 SSH 公钥（复制下面全部内容）====================\"; Get-Content \"$keyPath.pub\"; Write-Output \"==========================================================================\" })",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); ssh -T -o StrictHostKeyChecking=accept-new git@github.com 2>&1)",
+      "PowerShell(git status *)",
+      "PowerShell(git remote *)"
+    ]
+  }
+}
